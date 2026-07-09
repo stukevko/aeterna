@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aeterna GmbH – Unabhängige Finanzdienstleistungen & Versicherungen in Speyer." />
+  <title>Aeterna GmbH | Unabhängige Finanzdienstleistungen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#090d16',
+            cyan: { glow: '#06b6d4', electric: '#22d3ee' },
+            blue: { glow: '#3b82f6' },
+          },
+          fontFamily: {
+            display: ['Syne', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #090d16;
+      color: #94a3b8;
+      overflow-x: hidden;
+    }
+
+    /* Animated ambient glow orbs */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 55vw;
+      height: 55vw;
+      max-width: 700px;
+      max-height: 700px;
+      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+      top: -15%;
+      left: -10%;
+      animation: drift-1 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 50vw;
+      height: 50vw;
+      max-width: 650px;
+      max-height: 650px;
+      background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+      top: 30%;
+      right: -15%;
+      animation: drift-2 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 500px;
+      max-height: 500px;
+      background: radial-gradient(circle, #06b6d4 0%, #3b82f6 50%, transparent 70%);
+      bottom: -10%;
+      left: 25%;
+      opacity: 0.3;
+      animation: drift-3 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift-1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(8vw, 12vh) scale(1.12); }
+    }
+
+    @keyframes drift-2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-10vw, 8vh) scale(1.08); }
+    }
+
+    @keyframes drift-3 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(6vw, -10vh) scale(1.15); }
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(147, 197, 253, 0.12);
+    }
+
+    /* Header scroll state */
+    #header {
+      transition: top 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  background 0.4s ease,
+                  box-shadow 0.4s ease,
+                  border-color 0.4s ease;
+    }
+
+    #header.scrolled {
+      top: 0.75rem;
+      background: rgba(9, 13, 22, 0.75);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                  0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    /* Glow buttons */
+    .btn-glow {
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      opacity: 0;
+      z-index: -1;
+      filter: blur(12px);
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.35),
+                  0 0 60px rgba(59, 130, 246, 0.15);
+    }
+
+    .btn-glow:hover::before { opacity: 0.6; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    /* Pillar cards */
+    .pillar {
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.45s ease,
+                  border-color 0.45s ease;
+    }
+
+    .pillar:hover {
+      transform: translateY(-8px);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 0 40px rgba(6, 182, 212, 0.12),
+                  0 20px 60px rgba(0, 0, 0, 0.35),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .pillar-icon {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(59, 130, 246, 0.15));
+      border: 1px solid rgba(6, 182, 212, 0.25);
+    }
+
+    /* Animated checklist */
+    .check-item {
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .check-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .check-icon {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+    }
+
+    /* Hero gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 40%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .accent-line {
+      background: linear-gradient(90deg, transparent, #06b6d4, #3b82f6, transparent);
+      height: 1px;
+    }
+
+    /* Form inputs */
+    .form-input {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #mobile-menu.open {
+      max-height: 420px;
+    }
+
+    /* Fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after { width: 100%; }
+
+    /* Logo */
+    .logo-text {
+      font-family: 'Syne', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .reveal, .check-item, .pillar, #header {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal, .check-item { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header
+    id="header"
+    class="glass fixed top-4 left-4 right-4 z-50 mx-auto max-w-6xl rounded-2xl px-5 py-3.5 md:px-8 md:py-4"
+  >
+    <div class="flex items-center justify-between">
+      <a href="#" class="logo-text text-xl font-bold md:text-2xl" aria-label="Aeterna GmbH Startseite">
+        aeterna
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
+        <a href="#finanzanalyse" class="nav-link text-sm font-medium text-slate-300 transition-colors hover:text-white">Finanzanalyse</a>
+        <a href="#vorsorge" class="nav-link text-sm font-medium text-slate-300 transition-colors hover:text-white">Vorsorge</a>
+        <a href="#immobilien" class="nav-link text-sm font-medium text-slate-300 transition-colors hover:text-white">Immobilien</a>
+        <a href="#kontakt" class="nav-link text-sm font-medium text-slate-300 transition-colors hover:text-white">Kontakt</a>
+        <a
+          href="#kontakt"
+          class="btn-glow btn-primary rounded-full px-5 py-2.5 text-sm shadow-lg shadow-cyan-500/20"
+        >
+          Erstgespräch vereinbaren
+        </a>
+      </nav>
+
+      <!-- Mobile toggle -->
+      <button
+        id="menu-toggle"
+        class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 lg:hidden"
+        aria-label="Menü öffnen"
+        aria-expanded="false"
+      >
+        <svg id="icon-open" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav id="mobile-menu" class="lg:hidden" aria-label="Mobile Navigation">
+      <div class="flex flex-col gap-1 border-t border-white/10 pt-4 mt-4">
+        <a href="#finanzanalyse" class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white">Finanzanalyse</a>
+        <a href="#vorsorge" class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white">Vorsorge</a>
+        <a href="#immobilien" class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white">Immobilien</a>
+        <a href="#kontakt" class="mobile-link rounded-lg px-3 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white">Kontakt</a>
+        <a
+          href="#kontakt"
+          class="btn-glow btn-primary mt-2 rounded-full px-5 py-3 text-center text-sm font-semibold"
+        >
+          Erstgespräch vereinbaren
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section class="flex min-h-screen flex-col items-center justify-center px-5 pt-28 pb-20 text-center md:px-8">
+      <div class="mx-auto max-w-4xl">
+        <p class="reveal mb-6 inline-block rounded-full border border-cyan-500/20 bg-cyan-500/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-cyan-400">
+          Aeterna GmbH · Speyer
+        </p>
+
+        <h1 class="reveal font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl" style="transition-delay: 0.1s">
+          <span class="gradient-text">Objektiv.</span><br />
+          <span class="text-white">Unabhängig.</span><br />
+          <span class="gradient-text">Sicher.</span>
+        </h1>
+
+        <div class="accent-line reveal mx-auto my-8 w-32" style="transition-delay: 0.15s"></div>
+
+        <p class="reveal mx-auto max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg md:text-xl" style="transition-delay: 0.2s">
+          Ihre Experten für maßgeschneiderte Vorsorge, Vermögensaufbau und erstklassige Finanzprodukte in Speyer.
+        </p>
+
+        <div class="reveal mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row" style="transition-delay: 0.3s">
+          <a
+            href="#kontakt"
+            class="btn-glow btn-primary w-full rounded-full px-8 py-4 text-sm font-semibold sm:w-auto sm:text-base"
+          >
+            Kostenloses Erstgespräch
+          </a>
+          <a
+            href="#finanzanalyse"
+            class="btn-glow btn-outline w-full rounded-full px-8 py-4 text-sm font-semibold sm:w-auto sm:text-base"
+          >
+            Unsere Leistungen entdecken
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-40" aria-hidden="true">
+        <svg class="h-6 w-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ DREI SÄULEN ═══════════════════ -->
+    <section class="px-5 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mb-16 text-center">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-cyan-400">Unsere Expertise</p>
+          <h2 class="font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            Drei Säulen. Ein Versprechen.
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-slate-400">
+            Unabhängige Finanzdienstleistungen &amp; Versicherungen – ganzheitlich, transparent und auf Ihre Ziele ausgerichtet.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3 md:gap-8">
+
+          <!-- Säule 1 -->
+          <article id="finanzanalyse" class="pillar glass-strong reveal scroll-mt-28 rounded-3xl p-8 md:p-10">
+            <div class="pillar-icon mb-6 flex h-14 w-14 items-center justify-center rounded-2xl">
+              <svg class="h-7 w-7 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+              </svg>
+            </div>
+            <h3 class="font-display mb-4 text-xl font-bold text-white md:text-2xl">
+              Unabhängige Finanzanalyse
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-400 md:text-base">
+              Ganzheitliche, objektive Analyse Ihrer Ziele – komplett losgelöst von einzelnen Banken oder Konzernen.
+            </p>
+          </article>
+
+          <!-- Säule 2 -->
+          <article id="vorsorge" class="pillar glass-strong reveal scroll-mt-28 rounded-3xl p-8 md:p-10" style="transition-delay: 0.1s">
+            <div class="pillar-icon mb-6 flex h-14 w-14 items-center justify-center rounded-2xl">
+              <svg class="h-7 w-7 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <h3 class="font-display mb-4 text-xl font-bold text-white md:text-2xl">
+              Vorsorge &amp; Vermögen
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-400 md:text-base">
+              Maßgeschneiderter Vermögensaufbau und vorausschauende Absicherung aus einem Pool leistungsstarker Gesellschaften.
+            </p>
+          </article>
+
+          <!-- Säule 3 -->
+          <article id="immobilien" class="pillar glass-strong reveal scroll-mt-28 rounded-3xl p-8 md:p-10" style="transition-delay: 0.2s">
+            <div class="pillar-icon mb-6 flex h-14 w-14 items-center justify-center rounded-2xl">
+              <svg class="h-7 w-7 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+              </svg>
+            </div>
+            <h3 class="font-display mb-4 text-xl font-bold text-white md:text-2xl">
+              Immobilien &amp; Konzepte
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-400 md:text-base">
+              Bedarfsgerechte Finanzierungslösungen und Immobilienberatung zu hervorragenden Konditionen.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ AETERNA-VORTEIL ═══════════════════ -->
+    <section class="px-5 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-6xl">
+        <div class="glass-strong reveal overflow-hidden rounded-3xl p-8 md:p-14 lg:p-16">
+          <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
+            <!-- Left: Text -->
+            <div>
+              <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-cyan-400">Der Aeterna-Vorteil</p>
+              <h2 class="font-display mb-6 text-3xl font-bold leading-tight text-white sm:text-4xl">
+                Langjährige Markterfahrung &amp; Fachkompetenz
+              </h2>
+              <p class="mb-5 text-base leading-relaxed text-slate-400">
+                Seit vielen Jahren begleiten wir unsere Mandanten in Speyer und der Pfalz auf dem Weg zu finanzieller Sicherheit. Unser Anspruch: ehrliche Beratung ohne Verkaufsdruck – mit dem Blick auf das große Ganze.
+              </p>
+              <p class="text-base leading-relaxed text-slate-400">
+                Als unabhängiger Finanzdienstleister haben wir Zugang zu einem breiten Netzwerk erstklassiger Anbieter und wählen für Sie stets die optimale Lösung – nicht die bequemste.
+              </p>
+            </div>
+
+            <!-- Right: Checklist -->
+            <div id="advantage-list" class="space-y-6">
+              <div class="check-item flex items-start gap-4" data-delay="0">
+                <div class="check-icon mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                  <svg class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-semibold text-white">100% Unabhängig</h4>
+                  <p class="mt-1 text-sm text-slate-400">Keine Bindung an einzelne Institute – Ihre Interessen stehen im Mittelpunkt.</p>
+                </div>
+              </div>
+
+              <div class="check-item flex items-start gap-4" data-delay="150">
+                <div class="check-icon mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                  <svg class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-semibold text-white">Große Anbieterauswahl</h4>
+                  <p class="mt-1 text-sm text-slate-400">Zugang zu einem Pool leistungsstarker Gesellschaften für jede Anforderung.</p>
+                </div>
+              </div>
+
+              <div class="check-item flex items-start gap-4" data-delay="300">
+                <div class="check-icon mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                  <svg class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-semibold text-white">Feste Ansprechpartner in Speyer</h4>
+                  <p class="mt-1 text-sm text-slate-400">Persönliche Betreuung vor Ort – verlässlich, nah und auf Augenhöhe.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ KONTAKT & FOOTER ═══════════════════ -->
+    <section id="kontakt" class="scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mb-14 text-center">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-cyan-400">Kontakt</p>
+          <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">
+            Lassen Sie uns sprechen
+          </h2>
+          <p class="mx-auto mt-4 max-w-lg text-slate-400">
+            Vereinbaren Sie Ihr unverbindliches Erstgespräch – wir freuen uns auf Sie.
+          </p>
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+
+          <!-- Contact Info -->
+          <div class="reveal space-y-8">
+            <div class="glass-strong rounded-3xl p-8">
+              <h3 class="font-display mb-6 text-xl font-bold text-white">Aeterna GmbH</h3>
+              <p class="mb-6 text-sm italic text-cyan-400/80">
+                Unabhängige Finanzdienstleistungen &amp; Versicherungen
+              </p>
+
+              <ul class="space-y-5">
+                <li class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+                    <svg class="h-5 w-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Adresse</p>
+                    <p class="mt-1 text-white">Hilgardstr. 2<br />67346 Speyer</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+                    <svg class="h-5 w-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Telefon</p>
+                    <a href="tel:+4962329198350" class="mt-1 block text-white transition-colors hover:text-cyan-400">
+                      06232 / 91 98 350
+                    </a>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+                    <svg class="h-5 w-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate-500">E-Mail</p>
+                    <a href="mailto:kontakt@aeterna-gmbh.de" class="mt-1 block text-white transition-colors hover:text-cyan-400">
+                      kontakt@aeterna-gmbh.de
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contact Form Dummy -->
+          <div class="reveal" style="transition-delay: 0.15s">
+            <form
+              class="glass-strong rounded-3xl p-8"
+              onsubmit="event.preventDefault(); handleSubmit(this);"
+              novalidate
+            >
+              <h3 class="font-display mb-6 text-xl font-bold text-white">Nachricht senden</h3>
+
+              <div class="space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="name" class="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-500">Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      placeholder="Ihr Name"
+                      class="form-input w-full rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600"
+                    />
+                  </div>
+                  <div>
+                    <label for="email" class="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-500">E-Mail</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="ihre@email.de"
+                      class="form-input w-full rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="subject" class="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-500">Betreff</label>
+                  <select
+                    id="subject"
+                    name="subject"
+                    class="form-input w-full rounded-xl px-4 py-3 text-sm text-white"
+                  >
+                    <option value="" class="bg-abyss">Bitte wählen …</option>
+                    <option value="finanzanalyse" class="bg-abyss">Finanzanalyse</option>
+                    <option value="vorsorge" class="bg-abyss">Vorsorge &amp; Vermögen</option>
+                    <option value="immobilien" class="bg-abyss">Immobilien</option>
+                    <option value="sonstiges" class="bg-abyss">Sonstiges</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="message" class="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-500">Nachricht</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Wie können wir Ihnen helfen?"
+                    class="form-input w-full resize-none rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn-glow btn-primary w-full rounded-full py-4 text-sm font-semibold"
+                >
+                  Anfrage absenden
+                </button>
+
+                <p id="form-feedback" class="hidden text-center text-sm text-cyan-400"></p>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 px-5 py-8 text-center md:px-8">
+  <p class="text-xs text-slate-600">
+    Dies ist ein unverbindlicher Design-Entwurf von <span class="text-slate-500">[Dein Name]</span> zur Modernisierung der Webpräsenz.
+  </p>
+  <p class="mt-2 text-xs text-slate-700">
+    &copy; 2026 Aeterna GmbH · Alle Rechte vorbehalten
+  </p>
+  </footer>
+
+  <script>
+    /* ── Header scroll effect ── */
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+
+    function onScroll() {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 40);
+      lastScroll = y;
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ── Mobile menu ── */
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* Trigger hero reveals immediately */
+    requestAnimationFrame(() => {
+      document.querySelectorAll('section:first-of-type .reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 100);
+      });
+    });
+
+    /* ── Animated checklist ── */
+    const advantageList = document.getElementById('advantage-list');
+    const checkObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.querySelectorAll('.check-item').forEach(item => {
+            const delay = parseInt(item.dataset.delay || '0', 10);
+            setTimeout(() => item.classList.add('visible'), delay);
+          });
+          checkObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.3 }
+    );
+    checkObserver.observe(advantageList);
+
+    /* ── Form dummy submit ── */
+    function handleSubmit(form) {
+      const feedback = document.getElementById('form-feedback');
+      feedback.textContent = 'Vielen Dank! Dies ist ein Design-Entwurf – das Formular ist noch nicht angebunden.';
+      feedback.classList.remove('hidden');
+      form.reset();
+      setTimeout(() => feedback.classList.add('hidden'), 5000);
+    }
+  </script>
+</body>
+</html>
